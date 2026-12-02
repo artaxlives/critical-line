@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Critical Line — A numerical exploration</title>
+<style>
+:root{color-scheme:light;--paper:#f4f3ed;--ink:#192e32;--muted:#657573;--rule:#d6dcd4;--green:#167b66;--lime:#c9f279}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 system-ui,sans-serif}header,main,footer{max-width:1360px;margin:auto;padding:0 48px}header{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}.brand{font-size:16px;font-weight:700;letter-spacing:-.5px}.brand span{display:inline-grid;place-items:center;width:29px;height:29px;background:var(--ink);color:var(--lime);margin-right:10px;font-family:Georgia,serif}.eyebrow,.label{font:11px/1.5 ui-monospace,monospace;letter-spacing:1.6px;text-transform:uppercase}.badge{border:1px solid var(--rule);padding:6px 10px;border-radius:3px;font:11px ui-monospace,monospace}.intro{display:flex;align-items:flex-end;justify-content:space-between;padding:38px 0 30px;gap:36px}h1{font:normal 56px/1.06 Georgia,serif;letter-spacing:-2px;margin:12px 0 15px}h1 em{color:var(--green)}p{margin:0}.intro p{max-width:570px;color:var(--muted);font-size:15px;line-height:1.7}.formula{font:italic 30px Georgia,serif;white-space:nowrap;padding-bottom:14px}.formula small{display:block;font:11px ui-monospace,monospace;color:var(--muted);margin-top:12px;letter-spacing:1px}.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);margin-bottom:25px;background:#fafbf6}.stat{padding:17px 22px;border-right:1px solid var(--rule)}.stat:last-child{border:0}.stat strong{display:block;font:28px Georgia,serif;margin:5px 0}.stat small{font-size:11px;color:var(--muted)}.workspace{display:grid;grid-template-columns:1.35fr 1fr;gap:24px}.plot{background:#162e32;color:#e2ece5;border-radius:5px;padding:24px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.panelhead h2,h2{font-size:15px;font-weight:600;margin:0}.plot .label{color:#a0b5b1}.dot{display:inline-block;width:6px;height:6px;background:var(--lime);border-radius:50%;margin-right:6px}.plot svg{display:block;width:100%;height:510px;margin:12px 0 0}.legend{display:flex;gap:20px;font:10px ui-monospace,monospace;color:#b8ccc5;border-top:1px solid #355054;padding-top:16px}.legend b{color:var(--lime)}.side{display:flex;flex-direction:column;gap:20px}.card{border:1px solid var(--rule);padding:22px;background:#fafbf6;border-radius:4px}.card p{font-size:12px;color:var(--muted);margin:8px 0 18px}.sigma-value{font:32px Georgia,serif;color:var(--green)}input[type=range]{width:100%;accent-color:var(--green);margin:20px 0 4px;cursor:pointer}.range-labels{display:flex;justify-content:space-between;font:10px ui-monospace,monospace;color:var(--muted)}.readout{margin-top:20px;background:#e9eee4;border-left:3px solid var(--green);padding:13px 16px}.readout strong{display:block;font:23px ui-monospace,monospace;margin:4px 0}.readout small{font-size:11px;color:var(--muted)}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.comparison>div{border:1px solid var(--rule);padding:12px}.comparison strong{display:block;font:22px ui-monospace,monospace;margin:7px 0 1px}.comparison small{font-size:10px;color:var(--muted)}.note{font:12px/1.7 Georgia,serif;color:var(--muted);padding:0 3px}.results{margin-top:30px;border:1px solid var(--rule);background:#fafbf6;border-radius:4px;overflow:hidden}.results .panelhead{padding:18px 22px}.table-wrap{max-height:330px;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font:12px ui-monospace,monospace}thead{position:sticky;top:0;background:#e9eee4;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}th,td{padding:11px 22px;border-top:1px solid var(--rule)}td:last-child{color:var(--green)}.method{display:grid;grid-template-columns:1fr 2fr;gap:40px;padding:32px 0}.method p{color:var(--muted);font-size:12px;line-height:1.8}footer{border-top:1px solid var(--rule);padding-top:20px;padding-bottom:25px;display:flex;justify-content:space-between;color:var(--muted);font:10px ui-monospace,monospace}#error{padding:15px;background:#ffe0d9;color:#831f11}button{background:transparent;border:1px solid var(--rule);padding:7px 12px;color:var(--ink);cursor:pointer;font:11px ui-monospace,monospace}button:hover{background:#e9eee4}@media(max-width:800px){header,main,footer{padding-left:20px;padding-right:20px}.intro{display:block}.formula{display:none}h1{font-size:44px}.workspace{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat{border-bottom:1px solid var(--rule)}.method{grid-template-columns:1fr;gap:12px}.badge{font-size:9px}th,td{padding:10px}.legend{gap:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span>ζ</span> Critical Line</div><div class="badge">A COMPUTATIONAL NOTEBOOK / 001</div></header>
+<main>
+<section class="intro"><div><div class="eyebrow">Number theory, made visible</div><h1>Every zero.<br>One <em>critical line.</em></h1><p>Watch the Riemann zeta function find its own zeros. Computed from scratch in your browser, then placed in the critical strip.</p></div><div class="formula">ζ(s) = ∑ n<sup>−s</sup><small>ANALYTICALLY CONTINUED · s = σ + it</small></div></section>
+<div id="error" hidden></div>
+<section class="stats"><div class="stat"><div class="label">Zeros discovered</div><strong id="zero-count">Computing…</strong><small>Found by magnitude minimization</small></div><div class="stat"><div class="label">Imaginary range</div><strong>0 ≤ t ≤ 150</strong><small>One bounded numerical window</small></div><div class="stat"><div class="label">Largest residual</div><strong id="max-residual">Computing…</strong><small>Across all discovered zeros</small></div><div class="stat"><div class="label">Arithmetic</div><strong>64-bit</strong><small>Euler–Maclaurin · through B₂₀</small></div></section>
+<section class="workspace"><div class="plot"><div class="panelhead"><h2>The critical strip</h2><span class="label"><span class="dot"></span>Computed locally</span></div>
+<svg id="strip" width="620" height="510" viewBox="0 0 620 510" role="img" aria-labelledby="plot-title plot-desc"><title id="plot-title">Computed zeros of the Riemann zeta function</title><desc id="plot-desc">Imaginary height from 0 to 150, real part from 0 to 1. Green circles mark numerical zeros on the critical line.</desc><g id="grid"></g><line id="critical-line" x1="320" x2="320" y1="30" y2="460" stroke="#c9f279" stroke-width="1.5"/><g id="markers"></g><line id="probe-line" x1="420" x2="420" y1="30" y2="460" stroke="#a8c6d7" stroke-dasharray="3 5"/><g id="axis-labels"></g></svg>
+<div class="legend"><span><b>●</b> Discovered zero</span><span><b>│</b> σ = ½</span><span>┆ Your scan line</span></div></div>
+<div class="side"><section class="card"><div class="panelhead"><h2>Move off the line</h2><output for="sigma-slider" id="sigma-value" class="sigma-value">0.70</output></div><p>Choose a real part σ. Scan the same window and see how close the function gets to zero.</p><label class="label" for="sigma-slider">Real part · σ</label><input id="sigma-slider" type="range" min="0.01" max="0.99" step="0.01" value="0.70"><div class="range-labels"><span>0.01</span><span>0.50 · critical line</span><span>0.99</span></div><div class="readout" aria-live="polite"><div class="label">Minimum |ζ(σ + it)|</div><strong id="live-minimum">Computing…</strong><small id="live-detail">Scanning 0 ≤ t ≤ 150</small></div><div style="margin-top:14px"><button id="rescan" type="button">Re-run scan ↗</button></div></section>
+<section class="card" id="off-line-result"><h2>A comparison, on both sides</h2><p>The same algorithm. The same heights. Neither comparison line reaches zero.</p><div class="comparison"><div><span class="label">σ = 0.30</span><strong id="min-left">…</strong><small>minimum |ζ|</small></div><div><span class="label">σ = 0.70</span><strong id="min-right">…</strong><small>minimum |ζ|</small></div></div></section>
+<p class="note">A glimpse of the Riemann hypothesis: every nontrivial zero is conjectured to have real part ½. This finite numerical experiment illustrates it; it does not prove it.</p></div></section>
+<section class="results"><div class="panelhead"><h2>The zeros, as found</h2><span class="label" id="table-caption">Scanning the critical line…</span></div><div class="table-wrap"><table><thead><tr><th>No.</th><th>Imaginary part · t</th><th>Real part · σ</th><th>Residual · |ζ|</th></tr></thead><tbody id="zeros-table"></tbody></table></div></section>
+<section class="method"><div><div class="eyebrow">Under the surface</div><h2 style="margin-top:8px">No stored zeros. Just the function.</h2></div><p>Complex arithmetic and Euler–Maclaurin summation evaluate ζ(s): 63 direct terms, an analytic tail, and Bernoulli corrections through B₂₀. We sample each vertical at Δt = 0.1, refine every local magnitude minimum with golden-section search, and retain critical-line candidates with residuals below 10⁻⁴. All values are computed here using double precision. Sampling and rounding limit what this experiment can establish.</p></section>
+</main><footer><span>CRITICAL LINE / AN EXPLORATION OF ζ(s)</span><span>Local computation · No external data</span></footer>
+<script>
+(()=>{
+'use strict';
+const cmul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const N=64, logs=Array.from({length:N},(_,i)=>Math.log(i||1));
+// B_(2k)/(2k)!, k = 1,...,10.
+const coeff=[1/12,-1/720,1/30240,-1/1209600,1/47900160,-691/1307674368000,7/523069747200,-3617/10670622842880000,43867/5109094217170944000,-174611/802857662698291200000];
+function zeta(sigma,t){
+ let re=0,im=0;
+ for(let n=1;n<N;n++){const amp=Math.exp(-sigma*logs[n]),angle=-t*logs[n];re+=amp*Math.cos(angle);im+=amp*Math.sin(angle);}
+ const ln=Math.log(N),base=[Math.exp(-sigma*ln)*Math.cos(-t*ln),Math.exp(-sigma*ln)*Math.sin(-t*ln)];
+ const denominator=(sigma-1)**2+t*t;
+ const tail=cmul(base,[N*(sigma-1)/denominator,-N*t/denominator]);
+ re+=tail[0]+base[0]/2;im+=tail[1]+base[1]/2;
+ let rising=[sigma,t],power=1/N;
+ for(let k=1;k<=10;k++){
+  const correction=cmul(base,rising);re+=coeff[k-1]*power*correction[0];im+=coeff[k-1]*power*correction[1];
+  rising=cmul(cmul(rising,[sigma+2*k-1,t]),[sigma+2*k,t]);power/=N*N;
+ }
+ return [re,im];
+}
+function magnitude(sigma,t){const v=zeta(sigma,t);return Math.hypot(v[0],v[1]);}
+function refine(sigma,a,b){
+ const ratio=(Math.sqrt(5)-1)/2;
+ let c=b-ratio*(b-a),d=a+ratio*(b-a),fc=magnitude(sigma,c),fd=magnitude(sigma,d);
+ for(let i=0;i<70&&b-a>2e-13;i++){
+  if(fc<fd){b=d;d=c;fd=fc;c=b-ratio*(b-a);fc=magnitude(sigma,c);}
+  else{a=c;c=d;fc=fd;d=a+ratio*(b-a);fd=magnitude(sigma,d);}
+ }
+ const t=(a+b)/2;return {t,residual:magnitude(sigma,t)};
+}
+function scan(sigma){
+ const samples=Array.from({length:1501},(_,i)=>magnitude(sigma,i/10));
+ let minimum={t:0,residual:samples[0]};const minima=[];
+ for(let i=1;i<1500;i++)if(samples[i]<=samples[i-1]&&samples[i]<samples[i+1]){const point=refine(sigma,(i-1)/10,(i+1)/10);minima.push(point);if(point.residual<minimum.residual)minimum=point;}
+ if(samples[1500]<minimum.residual)minimum={t:150,residual:samples[1500]};
+ return {minimum,minima};
+}
+const byId=id=>document.getElementById(id),svgNS='http://www.w3.org/2000/svg';
+function svgElement(tag,attrs,container,text){const el=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([key,value])=>el.setAttribute(key,value));if(text!==undefined)el.textContent=text;container.appendChild(el);return el;}
+function drawGrid(){
+ for(let t=0;t<=150;t+=25){const y=460-t/150*430;svgElement('line',{x1:70,x2:570,y1:y,y2:y,stroke:'#355054','stroke-width':.7},byId('grid'));svgElement('text',{x:52,y:y+4,fill:'#91aaa5','font-size':11,'text-anchor':'end'},byId('axis-labels'),t);}
+ for(const s of [0,.3,.5,.7,1]){const x=70+s*500;svgElement('line',{x1:x,x2:x,y1:30,y2:460,stroke:'#355054','stroke-dasharray':'3 5'},byId('grid'));svgElement('text',{x,y:483,fill:s===.5?'#c9f279':'#91aaa5','font-size':11,'text-anchor':'middle'},byId('axis-labels'),s.toFixed(1));}
+ svgElement('text',{x:70,y:17,fill:'#91aaa5','font-size':10},byId('axis-labels'),'IMAGINARY PART · t');svgElement('text',{x:570,y:505,fill:'#91aaa5','font-size':10,'text-anchor':'end'},byId('axis-labels'),'REAL PART · σ');
+}
+function showLive(sigma,result){const min=result.minimum;byId('sigma-value').textContent=sigma.toFixed(2);byId('live-minimum').textContent=min.residual.toExponential(6);byId('live-minimum').dataset.minimum=min.residual;byId('live-detail').textContent=`At t = ${min.t.toFixed(9)} · ${min.residual<1e-4?'Numerical zero found':'Bounded away from zero'}`;byId('probe-line').setAttribute('x1',70+sigma*500);byId('probe-line').setAttribute('x2',70+sigma*500);}
+function runLive(){const sigma=Number(byId('sigma-slider').value);showLive(sigma,scan(sigma));}
+function fail(error){byId('error').hidden=false;byId('error').textContent='Computation failed: '+error.message;throw error;}
+try{
+ drawGrid();
+ const critical=scan(.5),zeros=critical.minima.filter(point=>point.residual<1e-4),left=scan(.3),right=scan(.7);
+ byId('zero-count').textContent=zeros.length;byId('max-residual').textContent=Math.max(...zeros.map(p=>p.residual)).toExponential(2);byId('table-caption').textContent=`${zeros.length} zeros · scroll to explore`;
+ zeros.forEach((point,i)=>{const row=document.createElement('tr');row.dataset.residual=point.residual;row.innerHTML=`<td>${String(i+1).padStart(2,'0')}</td><td>${point.t.toFixed(11)}</td><td>0.50000000000</td><td>${point.residual.toExponential(5)}</td>`;byId('zeros-table').appendChild(row);const circle=svgElement('circle',{class:'zero-marker',cx:320,cy:460-point.t/150*430,r:3,fill:'#c9f279','data-t':point.t,'data-residual':point.residual},byId('markers'));svgElement('title',{},circle,`Zero ${i+1}: t = ${point.t.toFixed(11)}, residual ${point.residual.toExponential(3)}`);});
+ byId('min-left').textContent=left.minimum.residual.toFixed(6);byId('min-right').textContent=right.minimum.residual.toFixed(6);showLive(.7,right);
+ byId('sigma-slider').addEventListener('input',()=>{try{runLive();}catch(error){fail(error);}});byId('rescan').addEventListener('click',()=>{try{runLive();}catch(error){fail(error);}});
+ // Exposed for reproducible local numerical verification.
+ window.criticalLine={zeta,scan};
+}catch(error){fail(error);}
+})();
+</script>
+</body>
+</html>
